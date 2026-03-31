@@ -1,0 +1,135 @@
+### ═══════════════════════════════════════════════════════════════
+### NexLearn API Test Requests  (IntelliJ HTTP Client / Postman)
+### Base URL: http://localhost:8080
+### ═══════════════════════════════════════════════════════════════
+
+
+### ── 1. Create a Student ──────────────────────────────────────────
+POST http://localhost:8080/api/students
+Content-Type: application/json
+
+{
+  "name": "Alice Johnson",
+  "email": "alice@nexlearn.com"
+}
+
+###
+
+### ── 2. Create another Student ───────────────────────────────────
+POST http://localhost:8080/api/students
+Content-Type: application/json
+
+{
+  "name": "Bob Smith",
+  "email": "bob@nexlearn.com"
+}
+
+###
+
+### ── 3. List all Students ─────────────────────────────────────────
+GET http://localhost:8080/api/students
+
+###
+
+### ── 4. Create a Course ───────────────────────────────────────────
+POST http://localhost:8080/api/courses
+Content-Type: application/json
+
+{
+  "courseName": "Introduction to Java",
+  "credits": 3,
+  "maxCapacity": 2,
+  "description": "Fundamentals of Java programming language."
+}
+
+###
+
+### ── 5. Create another Course ────────────────────────────────────
+POST http://localhost:8080/api/courses
+Content-Type: application/json
+
+{
+  "courseName": "Spring Boot Microservices",
+  "credits": 4,
+  "maxCapacity": 30,
+  "description": "Building microservices with Spring Boot."
+}
+
+###
+
+### ── 6. List all Courses (200 OK – returns List of Course Objects) ──
+GET http://localhost:8080/api/courses
+
+###
+
+### ── 7. Get Course by ID ───────────────────────────────────────────
+GET http://localhost:8080/api/courses/1
+
+###
+
+### ── 8. Update Course Description ────────────────────────────────
+PUT http://localhost:8080/api/courses/1
+Content-Type: application/json
+
+{
+  "courseId": 1,
+  "newDescription": "Updated: Core Java concepts including OOP, collections and streams."
+}
+
+###
+
+### ── 9. Enroll Student in Course (201 Created – success) ──────────
+POST http://localhost:8080/api/enrollments
+Content-Type: application/json
+
+{
+  "studentId": 1,
+  "courseId": 1,
+  "enrollmentDate": "2025-03-15"
+}
+
+###
+
+### ── 10. Enroll second Student ────────────────────────────────────
+POST http://localhost:8080/api/enrollments
+Content-Type: application/json
+
+{
+  "studentId": 2,
+  "courseId": 1,
+  "enrollmentDate": "2025-03-15"
+}
+
+###
+
+### ── 11. Enroll third Student → 400 Course Full ───────────────────
+### maxCapacity=2, so this should return:
+### 400 Bad Request – "Error: Course capacity has been reached."
+POST http://localhost:8080/api/enrollments
+Content-Type: application/json
+
+{
+  "studentId": 2,
+  "courseId": 1,
+  "enrollmentDate": "2025-03-16"
+}
+
+###
+
+### ── 12. Enroll in non-existent Course → 404 Not Found ───────────
+### Should return: 404 – "Error: Course ID [999] does not exist."
+POST http://localhost:8080/api/enrollments
+Content-Type: application/json
+
+{
+  "studentId": 1,
+  "courseId": 999,
+  "enrollmentDate": "2025-03-15"
+}
+
+###
+
+### ── 13. View Student's Enrollments ──────────────────────────────
+GET http://localhost:8080/api/enrollments/student/1
+
+###
